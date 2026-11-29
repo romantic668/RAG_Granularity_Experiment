@@ -1,4 +1,4 @@
-"""Reproduce draft PDF figures from frozen final-run summary CSVs.
+"""Reproduce report figures from frozen final-run summary CSVs.
 
 Run from any directory with Python 3 and Matplotlib. Outputs go to
 latex_source/figures/ in this project tree. No remote requests are made.
