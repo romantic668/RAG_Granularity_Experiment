@@ -1,0 +1,7 @@
+﻿method_A,method_B,gold_hallucinated,N,both_clear,A_only_flag,B_only_flag,both_flag,delta_flag_B_minus_A
+response,sentence,0,245,134,12,54,45,42
+response,sentence,1,55,2,1,12,40,11
+response,atomic,0,245,120,5,68,52,63
+response,atomic,1,55,3,1,11,40,10
+sentence,atomic,0,245,110,15,36,84,21
+sentence,atomic,1,55,3,1,0,51,-1

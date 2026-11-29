@@ -1,0 +1,10 @@
+﻿method_A,method_B,metric,delta_pp,lo95_pp,hi95_pp,source_clusters,valid_resamples,requested_resamples,seed
+response,sentence,FPR,17.1429,11.2033,23.1405,138,10000,10000,6806
+response,sentence,Recall,20.0,8.6938,32.0,138,10000,10000,6806
+response,sentence,Detection F1,-3.1093,-10.3069,3.9831,138,10000,10000,6806
+response,atomic,FPR,25.7143,19.6849,31.9329,138,10000,10000,6806
+response,atomic,Recall,18.1818,7.1403,29.7312,138,10000,10000,6806
+response,atomic,Detection F1,-8.462,-15.7628,-1.2864,138,10000,10000,6806
+sentence,atomic,FPR,8.5714,2.4194,14.876,138,10000,10000,6806
+sentence,atomic,Recall,-1.8182,-6.25,0.0,138,10000,10000,6806
+sentence,atomic,Detection F1,-5.3527,-9.2249,-1.7066,138,10000,10000,6806

@@ -1,0 +1,68 @@
+{
+  "run": "final_v4c_r1",
+  "response_count": 300,
+  "source_count": 138,
+  "predictions": 900,
+  "original_inputs": [
+    {
+      "path": "runs/final_v4c_r1/per_response.csv",
+      "sha256": "c3dd107727c3b0ce68d3ee1dc2b3a52356113daba4ee92867b09056ee67ef57e"
+    },
+    {
+      "path": "runs/final_v4c_r1/predictions.jsonl",
+      "sha256": "97a9748aff7e9209d77207a07edbf7f283acee5b86d939a78a2285dfa07fdd7f"
+    },
+    {
+      "path": "runs/final_v4c_r1/metrics.csv",
+      "sha256": "29c412cd7f8d0460e763b21bcaee4f3e66e4b1d2604c40631393be6106cea180"
+    },
+    {
+      "path": "data/final300.jsonl",
+      "sha256": "ff24c11070d1a2b9100d5f0829e37da9f471a767c3e7cc490683fb56f802e516"
+    }
+  ],
+  "bundled_inputs": [
+    {
+      "path": "inputs/original_metrics.csv",
+      "sha256": "29c412cd7f8d0460e763b21bcaee4f3e66e4b1d2604c40631393be6106cea180"
+    },
+    {
+      "path": "inputs/per_response_fields.csv",
+      "sha256": "b62c72ad5cc6874e4b44cfc81594dd62b25a2dda13ce8bc1591423f61f54690b"
+    }
+  ],
+  "case_selection": {
+    "gold_positive_sample": "all gold-positive, at least one FN",
+    "gold_negative_sample": "up to two distinct source IDs per nonzero flag pattern; sort by SHA-256('6806:'+response_id)",
+    "response_ids": [
+      "12435",
+      "13157",
+      "14284",
+      "12260",
+      "12694",
+      "13162",
+      "13366",
+      "13917",
+      "15008",
+      "15345",
+      "15728",
+      "16469",
+      "16797",
+      "16898",
+      "12917",
+      "15717",
+      "16059",
+      "14772",
+      "13292",
+      "12915",
+      "15204",
+      "17758",
+      "16466",
+      "14099",
+      "12707",
+      "15709",
+      "15905",
+      "15629"
+    ]
+  }
+}
