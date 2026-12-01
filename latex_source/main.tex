@@ -16,7 +16,14 @@
 \clearpage\section{Evaluation}\input{sections/05_evaluation}
 \clearpage\section{Discussion}\input{sections/06_discussion}
 \clearpage\section{Conclusion}\input{sections/07_conclusion}
-\clearpage\appendices\section{GitHub LaTeX Source}\input{sections/08_appendix}
+% Use the full page width for the screenshot while retaining two-column mode.
+\clearpage
+\appendices
+\twocolumn[{%
+\section{GitHub LaTeX Source}
+\input{sections/08_appendix}%
+}]
+\mbox{}\par
 \clearpage\bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}
