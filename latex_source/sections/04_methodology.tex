@@ -11,9 +11,9 @@ Item & Setting \\
 \hline
 Input sample & RAGTruth QA test: 300 answers, 138 sources, 55 annotated positives.\\
 Comparisons & The same 300 answers in each mode; 900 completed answer--method pairs.\\
-Local client & Windows 11; Python 3.13.1; standard library and curl transport.\\
+Local client & Windows 11; Python 3.13.1; standard library and curl transport~\cite{curlmanual}.\\
 Verifier & \toolname{gpt-5.4-mini-2026-03-17}; one configured verifier snapshot.\\
-Run design & Sequential calls; one observed final run. Inference through the hosted API.\\
+Run design & Sequential calls; one observed final run. Inference through the OpenAI Chat Completions API~\cite{openaichat}.\\
 \hline
 \end{tabular}
 \end{table}
@@ -47,3 +47,5 @@ The added comparison draws 138 source clusters with replacement for each of 10,0
 
 
 The resampling shares one draw between methods so that an easier or harder set of sources affects both scores together. For the response-count comparisons, we instead compare the exact decisions without resampling: a new false positive has a negative benchmark label and is flagged by the new method only. A recovered miss has a positive label and is flagged by the new method only. This bookkeeping lets us state how many decisions move in either direction even when the totals nearly cancel.
+
+The repository includes the fixed input \texttt{data/final300.jsonl}, the configuration, and the archived predictions in \texttt{runs/final\_v4c\_r1}. To check the published counts offline, use the \texttt{evaluate} subcommand in \texttt{experiment.py} with that input and run directory on a local copy. It reads the saved judgments without issuing new requests. The Matplotlib script reads the tabulated analysis inputs and rebuilds the figures. A fresh run uses the \texttt{run} subcommand, the final-phase lock, and the matching protocol settings. It also requires API access to the configured model. Repeating the scoring from disk is distinct from repeating inference: new requests can produce different judgments and elapsed times.

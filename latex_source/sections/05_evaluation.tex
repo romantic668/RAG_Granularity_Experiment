@@ -5,6 +5,8 @@ We first compared the answer-level decisions against the benchmark annotations. 
 
 Fig.~\ref{fig:f1} shows how these differences affect F1. The response-level method scored 53.6\%, compared with 50.5\% for sentence checking and 45.1\% for atomic checking. The sentence-minus-response point difference is \(-3.1\) percentage points, with a paired source-bootstrap interval of \([-10.3,4.0]\). This interval includes zero, so the observed ordering alone does not settle which of those two would have higher F1 on a fresh sample. Atomic minus response was \(-8.5\) points, with an interval of \([-15.8,-1.3]\). We treat the intervals as descriptive uncertainty for this comparison, not guarantees about other datasets or verifier models.
 
+The three methods flagged 98, 151, and 171 answers, respectively. Of the additional 53 flags from whole-answer to sentence checking, the net gain in true positives was 11 and the net gain in false positives was 42. That difference explains why recall can rise while precision falls: the methods recover annotated answers, but the larger set of flagged answers also includes many clean ones. For a reviewer who sees only the alert queue, the increase from 98 to 151 is extra review workload. The mix of recovered errors and extra false alarms determines how useful that extra work is. The rule that one rejected unit flags the answer gives the methods with more units additional opportunities to trigger a review.
+
 \newpage
 \subsection{False positives and false negatives}
 Fig.~\ref{fig:errorcount} shows the counts underlying the precision and recall trade-off. The number of false positives rose from 57 to 99 to 120, and the false-positive rates were 23.3\%, 40.4\%, and 49.0\% of the 245 negatives. The number of false negatives fell from 14 to 3 when we switched from whole answers to sentences, then rose to 4 when we used atomic claims. Those counts correspond to false-negative rates of 25.5\%, 5.5\%, and 7.3\% of the 55 positives.
@@ -15,6 +17,8 @@ Paired decisions explain what the totals conceal. When moving from whole answers
 
 At the benchmark-negative end, 106 answers stayed clear under all three methods, while 44 were flagged by all three. The remaining negatives had at least one disagreement. The finer granularity thus changed judgments for a substantial number of fixed inputs. The repeated flags in all three methods also show why it would be incomplete to attribute every false alarm to sentence splitting or claim extraction.
 
+The sentence setting increases the negative-case alert rate by 17.1 percentage points relative to whole-answer checking. The atomic setting adds another 8.6 points. These are changes on the same negative answers, rather than a change in the composition of the sample. Fewer misses may justify the extra work when alerts are cheap to inspect. When missed claims have less impact, inspecting additional clean answers is a cost that may outweigh the benefit of flagging more positives.
+
 \clearpage
 \subsection{Localization of the evidence mismatch}
 A response-level flag highlights the entire answer, including supported parts. Fig.~\ref{fig:loc} shows that using sentences improved the character-span F1 from 16.6\% to 29.3\%. Atomic claims increased it to 30.2\%, a gain of 0.9 percentage points over sentence targets. This comparison uses the union of flagged offsets rather than counting each claim separately. An answer can be a true positive even if its predicted highlight misses the annotated phrase; overlap is scored separately.
@@ -22,6 +26,8 @@ A response-level flag highlights the entire answer, including supported parts. F
 \ReportFigure{eval_3}{Character-span micro F1. Sentence checks account for most of the observed improvement over whole-answer highlighting.}{fig:loc}
 
 A missed answer illustrates why span coverage and a correct judgment are different. In case 12917, the response says that the drawer under an oven is meant for warming food rather than storage. The supplied passages describe warming drawers for some models and storage drawers for others. The whole-answer checker rejected the broad statement; the sentence and claim checks accepted the wording about warming. Both finer variants had unit ranges that overlapped the marked phrase. Across all 21 false-negative answer--method pairs, every annotated interval had some overlap with at least one checked unit. This does not prove that every unit retained the full meaning of the marked text. It does show that a completely unrepresented interval cannot explain these misses by itself. In case 12917 specifically, the saved verdicts show a difference in how the same qualification was applied. The aggregate overlap scores give another view: atomic targets increased character precision from 17.7\% to 19.2\% relative to sentences, while reducing character recall from 84.9\% to 70.7\%. The similar F1 values thus conceal a sizable difference in how much annotated text each method covered.
+
+A method can flag the right answer for the wrong text. That decision still earns credit in the detection calculation, but gains no character overlap for a disjoint span. This is why recall alone cannot tell us how useful the highlights will be to a reviewer.
 
 \newpage
 \subsection{Which false positives changed}
@@ -33,6 +39,8 @@ Most false alarms were driven only by an unsupported verdict: 49 of 57 for respo
 
 It would take a blinded case review to determine how many of the other flags are caused by the same issue. An unannotated answer can also be genuinely ambiguous. For instance, in case 13153 the evidence attributes a relationship benefit to empathic listening, while part of the answer attributes it to hugging. The atomic checker objected to that shift, even though it counts as a false positive under the saved annotation. These two examples show why we distinguish disagreement with the benchmark from a definitive claim that the checker was wrong.
 
+The same negative answers are compared throughout. An extra flag reflects a changed decision rather than the addition of a more difficult example.
+
 \clearpage
 \subsection{Latency and number of checks}
 The cost of a more granular prediction is visible even before considering API prices. The mean numbers of requests per answer were 1.00, 6.48, and 10.46 for response, sentence, and atomic checking. One reason for the increase between the last two methods is that the atomic variant makes an extraction request as well as the verification requests for the resulting claims. It had 2,836 verification units, including 108 units using an alignment fallback. Retaining those units keeps imperfect claim mapping in the workload measured by the experiment.
@@ -43,6 +51,8 @@ Fig.~\ref{fig:latency} reports median client-observed times of 1.27, 6.25, and 1
 
 Another way to read these numbers is to compare what would happen to each extra call. Sentence checking generates about 5.5 additional requests per answer compared with the baseline. Moving to claims adds about four requests beyond that. Those increases are different from saying that one text unit takes four times as long to verify. Each method changes the number of units, and the atomic variant also spends time producing them. This study did not batch requests or measure parallel throughput.
 
+The request counts also explain why latency and cost need separate interpretations. Requests differ in token use, and the median describes a typical answer rather than the total across the sample. Scaling to another workload requires knowing its answer lengths, request schedule, and billing configuration.
+
 \newpage
 \subsection{Estimated usage cost and label sensitivity}
 Fig.~\ref{fig:cost} compares the estimated cost of processing the entire 300-answer set with each method. The three estimates are \$0.31, \$1.60, and \$3.38. They use recorded token usage and the prices configured for that run. They are not invoice values. Under those rates, the atomic configuration cost about twice as much as the sentence configuration, so its small additional localization improvement came with a sizable increase in cost and typical delay.
@@ -50,3 +60,5 @@ Fig.~\ref{fig:cost} compares the estimated cost of processing the entire 300-ans
 \ReportFigure{eval_6}{Estimated API cost in U.S. dollars for processing all 300 answers with each method, using the run's configured prices.}{fig:cost}
 
 The scoring policy also affects how the results should be read. After removing \toolname{implicit\_true} annotations, the same 300 answers contain 42 positives rather than 55. Detection F1 falls to 44.3\%, 40.4\%, and 35.7\% for response, sentence, and atomic methods, respectively. The response-level variant still has the highest observed detection F1. The localized comparison changes in scale as well: sentence and atomic span F1 are about 19.2\% and 19.4\% under the alternative label choice, compared with 29.3\% and 30.2\% under the main choice. We did not rerun the verifier for this comparison; only what counted as a positive changed. The relative cost and timing observations therefore stay the same.
+
+Because the predictions were held fixed, the numbers of flags remain 98, 151, and 171 under the alternative policy. In particular, the sentence and atomic checks move from 99 and 120 false positives to 112 and 133. Each increase of 13 comes from flagged responses that are now counted as negative, rather than from any change in the model's decisions. This sensitivity check shows how the annotation policy changes the measured workload. An application that treats background knowledge as acceptable would need a policy-specific evaluation before carrying these rates into production. The small difference between atomic and sentence localization also narrows under the alternative labels, so the annotation rule matters when comparing the two.

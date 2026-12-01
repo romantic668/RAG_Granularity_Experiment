@@ -8,6 +8,8 @@ RefChecker represents factual content as triplets and checks them against refere
 
 RAGChecker uses claim-level entailment to diagnose retrieval and generation together~\cite{NEURIPS2024_27245589}. A benefit of its approach is that it can distinguish several failure types that are hidden by a single overall score. For example, a system may be using the passages it receives well while still failing to retrieve some information needed for a complete answer. Our experiment starts after the evidence and the candidate answer have been fixed. We do not compare retrievers or require a reference answer to measure coverage. We instead ask where a detector flagged text that humans did not, where it missed human-annotated text, and how many extra checks were needed to get those results. The projects therefore address different parts of the evaluation problem.
 
+Claim representation and the answer flagging rule are separate choices. We vary the representation and use the same flagging rule, so the counts remain comparable when methods return different numbers of units.
+
 \newpage
 \subsection{Making checks cheaper}
 MiniCheck focuses on the efficiency of grounding checks and studies compact models for this task~\cite{tang-etal-2024-minicheck}. It is relevant because the cost per verdict affects whether a sentence-level or claim-level checker can be used at scale. Lowering the price of a single call and reducing how many calls are needed are two different ways to lower total cost. We keep the verifier fixed so that the comparison shows the changes in request count and cost that come with targeting smaller units. We did not deploy MiniCheck or compare its accuracy with that of our verifier. A smaller verifier might change the economics of our design; another experiment with the same data would be needed to measure that change.
@@ -19,3 +21,5 @@ These papers support the idea that granular checks can provide more useful diagn
 
 
 There is also a difference in the questions these benchmarks answer about failures. Source-span annotations let us identify where a highlight diverged from a human label. Entailment-based claim representations let us compare evidence with more explicit, normalized statements. These approaches can inform each other. For example, a claim representation may make a temporal condition easier to test, while a span annotation retains the location and original wording of that condition. Our use of both extracted claims and mapped original ranges is meant to preserve these two views during review. The experiment does not demonstrate that the correspondence is always perfect; checking that correspondence is a separate part of evaluating the design.
+
+Comparing published scores would mix the effects of model, data, and label definitions. Using one shared sample lets us compare flags and inspect the claims behind disagreements directly.
